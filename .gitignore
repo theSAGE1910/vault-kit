@@ -1,0 +1,6 @@
+# Public files only; everything else in this vault folder stays private.
+*
+!.gitignore
+!LICENSE
+!README.md
+!Vault Kit.md
