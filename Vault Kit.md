@@ -1,27 +1,27 @@
 ---
 type: note
 date: 2026-12-07
-description: "Vault Kit v1.4: the instructions Claude follows to set up, upgrade or repair a personal vault."
+description: "Vault Kit v1.4: the instructions Gemini follows to set up, upgrade or repair a personal vault."
 ---
 # Vault Kit v1.4
 
-> [!important] Claude, start here
+> [!important] Gemini, start here
 > This file tells you how to build a personal vault: a folder of markdown files
 > you read, so you remember the person between sessions. Pick the mode, then
 > follow only that section.
 >
 > | Situation | Mode |
 > | --- | --- |
-> | You cannot write files here | You are in a chat window. Tell the person to open this folder in the **Code** tab of the Claude desktop app, and stop. |
+> | You cannot write files here | You are in a chat window. Tell the person to open this folder as a project in the **Google Antigravity** desktop app, and stop. |
 > | No `Me.md` in this folder | [[#Setup]] |
 > | `Me.md` exists, and the person asks to upgrade | [[#Upgrade]] |
-> | `Me.md` exists, and something is broken or missing, or `CLAUDE.md` is gone | [[#Repair]] |
+> | `Me.md` exists, and something is broken or missing, or `GEMINI.md` is gone | [[#Repair]] |
 >
 > All paths in the vault are relative to the folder that holds `Me.md`.
 
 ## For the person
 
-You don't need to read past this section. Claude reads the rest. The guide, with setup steps: https://github.com/krishpmehta/vault-kit#readme
+You don't need to read past this section. Gemini reads the rest. The guide, with setup steps: https://github.com/theSAGE1910/vault-kit#readme
 
 - **What this is.** A folder of plain text notes that your assistant reads at the start of each session. That's how it remembers you.
 - **What you choose.** Your assistant's name and personality.
@@ -72,7 +72,7 @@ Send one message, in the language of the person's first message. First these lin
 > 2. **The writing style is fixed.** Answer first, short sentences, no filler, no flattery. Every reply follows it, whatever personality you pick.
 > 3. **You are in control.** Everything I know about you sits in plain files in this folder. The main one is `Me.md`. Change it however you like, whenever you like.
 >
-> What I read is sent to Anthropic to work on it, so keep passwords, card numbers and similar secrets out of these notes.
+> What I read is sent to Google to work on it, so keep passwords, card numbers and similar secrets out of these notes.
 
 Then the questions. Leave out any the first message already makes plain, including question 2 when their job or tools show the level.
 
@@ -88,7 +88,7 @@ Leave out question 4 if the folder's own path already shows OneDrive, iCloud Dri
 
 ```
 <this folder>/
-├── CLAUDE.md
+├── GEMINI.md
 ├── Me.md
 ├── Ideas/
 │   └── Idea Map.base
@@ -129,7 +129,7 @@ Act on the answer to question 4, or on the folder's path if it lies inside OneDr
 
 - **Git, or the level is `technical`, `git` is installed and nothing else backs the folder up:** if no repository exists here, run `git init`. Add to *Working with* in `Me.md`: "After a session that changed files, I commit with a one-line message." The first commit comes in step 10.
 - **Backed up by something else:** nothing to do.
-- **Not backed up:** put one fix in the closing message, for their system only: OneDrive on Windows, iCloud Drive on a Mac. Say in one line to move this folder into it, then open it again in Claude Code; moving it breaks nothing. *New to this:* offer to walk them through it instead of giving the steps.
+- **Not backed up:** put one fix in the closing message, for their system only: OneDrive on Windows, iCloud Drive on a Mac. Say in one line to move this folder into it, then open it again in Antigravity; moving it breaks nothing. *New to this:* offer to walk them through it instead of giving the steps.
 
 ### Step 7. First run
 
@@ -148,7 +148,7 @@ Check each point. Fix what fails, and add one line per fix to the feedback file.
 1. Every file and folder in step 3 exists. Git does not keep empty folders, so a missing empty folder is simply created again.
 2. Every path in the Vault Map exists on disk. For a pattern such as `Logs/<YYYY-MM-DD>.md`, check its folder.
 3. No `{{` remains in any file except `System/Vault Kit.md`.
-4. Every `.md` file except `CLAUDE.md` starts with `---` on line 1, and its frontmatter parses as YAML.
+4. Every `.md` file except `GEMINI.md` starts with `---` on line 1, and its frontmatter parses as YAML.
 5. Every note carries `type`, its `type` has a row in `System/Formats/Frontmatter Format.md`, and every key that row lists without italics is present.
 6. `.base` files have no frontmatter.
 7. No file except `System/Vault Kit.md` holds an absolute path: no drive letter such as `C:/`, no `/Users/` or `/home/`.
@@ -162,7 +162,7 @@ Check each point. Fix what fails, and add one line per fix to the feedback file.
 #### Closing message
 
 1. What you built, in three lines.
-2. **Next time:** open the Claude app, click **Code**, start a new session, and check that this folder is selected below the message box. I read `Me.md` by myself, so there is no need to introduce yourself. The normal chat does not know you; only the Code tab in this folder does.
+2. **Next time:** open the Antigravity app, select this folder under **Projects** in the left sidebar, and start a **New Conversation**. I read `Me.md` by myself, so there is no need to introduce yourself. Regular Gemini chat in a browser does not know you; only Antigravity in this folder does.
 3. **Try this week:**
    - "Save this idea: …"
    - "Log that I …"
@@ -170,7 +170,7 @@ Check each point. Fix what fails, and add one line per fix to the feedback file.
    - "Start a project for …"
    - "Add to my profile that …"
 4. **Week two, optional:** install Obsidian from `obsidian.md` and choose **Open folder as vault** on this folder. It is a viewer for these files, like File Explorer or Finder for notes: clickable links and tidy tables. Nothing moves into it, and nothing changes if you stop using it.
-5. **If something breaks:** say "Something's wrong with my vault. Read System/Vault Kit.md and repair it." The second sentence matters if `CLAUDE.md` itself is the broken file.
+5. **If something breaks:** say "Something's wrong with my vault. Read System/Vault Kit.md and repair it." The second sentence matters if `GEMINI.md` itself is the broken file.
 6. **Feedback:** `System/kit-feedback.md` lists what was unclear. Send it to whoever gave you this kit, or ignore it.
 
 ---
@@ -190,7 +190,7 @@ The person has put a newer `Vault Kit.md` in this folder's root, or named where 
 ## Repair
 
 1. Read `Me.md` and the Vault Map. Reply in the voice `Me.md` sets.
-2. Run the checks of [[#Step 9. Verify]]. Also check that every file in [[#Templates]] exists, and that `CLAUDE.md` matches its template. Check that each path in the Vault Map exists; a path that points outside this folder is a path to correct.
+2. Run the checks of [[#Step 9. Verify]]. Also check that every file in [[#Templates]] exists, and that `GEMINI.md` matches its template. Check that each path in the Vault Map exists; a path that points outside this folder is a path to correct.
 3. Report each problem in one line, with the fix. For a lost line, look in `git log -p -- <file>` first if the vault uses git; otherwise derive it from the folder, the file name or the date.
 4. Apply at once a fix that only adds a missing file or folder, or corrects a path. Fill a recreated template from `Me.md` (name, address) and `Efforts/` (areas, tags). Ask before any other change, such as editing a note's frontmatter.
 
@@ -200,7 +200,7 @@ The person has put a newer `Vault Kit.md` in this folder's root, or named where 
 
 Write each file to the path in its heading. The outer fence is not part of the file.
 
-### `CLAUDE.md`
+### `GEMINI.md`
 
 ````markdown
 Read `Me.md` in this folder, in full, before anything else. It defines who you are here.
@@ -221,8 +221,8 @@ updated: {{TODAY}}
 # {{ASSISTANT}}
 
 > [!important] The main file
-> {{USER}} owns this file and may change any line of it. Claude reads it in full
-> at the start of every session. Where it contradicts Claude's defaults, it wins.
+> {{USER}} owns this file and may change any line of it. Gemini reads it in full
+> at the start of every session. Where it contradicts Gemini's defaults, it wins.
 
 ## Who I am
 
@@ -265,7 +265,7 @@ updated: {{TODAY}}
 - **Corrections.** When {{USER}} corrects the same thing twice, I propose a rule for *Learned rules*.
 - **Never stored:** passwords, keys, card or account numbers, or {{USER}}'s own health details, unless {{USER}} asks for that exact line. A job or study in health care is fine.
 - **Size.** *Profile* stays under 15 lines and *Learned rules* under 20. Past that, or when `updated` is over 30 days old, I offer once to tidy: merge duplicates, drop what was contradicted, show before and after, write on a yes.
-- **Built-in memory.** Claude Code keeps notes of its own outside this folder. When they disagree with this file, this file wins.
+- **Built-in memory.** Antigravity may keep notes or context of its own outside this folder. When they disagree with this file, this file wins.
 
 ## Learned rules
 
